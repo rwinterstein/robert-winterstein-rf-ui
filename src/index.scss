@@ -1,0 +1,208 @@
+@use "./theme/theme.scss";
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+
+:root {
+  --nav-height: 100vh;
+  --nav-width: 4rem;
+  --rounded-1: 0.125rem;
+  --rounded-2: 0.25rem;
+  --rounded-3: 0.5rem;
+  --rounded-4: 0.75rem;
+  --rounded-5: 1rem;
+  --button-padding-x: 1rem;
+  --button-padding-y: 0.5rem;
+
+  background-color: var(--surface);
+  color: var(--text-gray-1);
+  font-family: "Inter", system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  padding-top: env(safe-area-inset-top);
+  padding-right: env(safe-area-inset-right);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+}
+
+#root {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  margin: 0;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+.content-wrapper {
+  display: flex;
+  flex-direction: column;
+  row-gap: 2.5rem;
+  flex: 1;
+  height: fit-content;
+  padding-top: 2.5rem;
+  padding-bottom: 2.5rem;
+  padding-right: 3rem;
+  padding-left: calc(3rem + var(--nav-width));
+}
+
+[class*="grid-"] {
+  display: grid;
+}
+.grid-col-1 {
+  grid-template-columns: repeat(1, 1fr);
+}
+.grid-col-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+.grid-col-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+.grid-col-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: 300;
+  line-height: normal;
+  color: var(--text-gray-1);
+}
+h2 {
+  // NOTE: flipped h2 <-> h3 classNames as I felt these made more sense with the context of the design
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+h4 {
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+h5 {
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+p {
+  color: var(--text-body);
+}
+span {
+  color: var(--text-gray-3);
+}
+
+.icon {
+  height: 1.5rem;
+  width: 1.5rem;
+  mask-repeat: no-repeat;
+  mask-size: 100%;
+}
+.icon.add-circle-outline {
+  background-color: var(--icon-primary);
+  mask-image: url("/src/assets/icons/add-circle-outline.svg");
+}
+.icon.chevron-down {
+  background-color: var(--icon-secondary);
+  mask-image: url("/src/assets/icons/chevron-down.svg");
+}
+.icon.chevron-up {
+  background-color: var(--icon-secondary);
+  mask-image: url("/src/assets/icons/chevron-up.svg");
+}
+.icon.computer {
+  background-color: var(--icon-primary);
+  mask-image: url("/src/assets/icons/computer.svg");
+}
+.icon.logic-arrow {
+  background-color: var(--icon-primary);
+  mask-image: url("/src/assets/icons/logic-arrow.svg");
+}
+.icon.theme-dark {
+  background-color: var(--icon-secondary);
+  mask-image: url("/src/assets/icons/theme-dark.svg");
+}
+.icon.theme-light {
+  background-color: var(--icon-secondary);
+  mask-image: url("/src/assets/icons/theme-light.svg");
+}
+.icon.theme-system {
+  background-color: var(--icon-secondary);
+  mask-image: url("/src/assets/icons/theme-system.svg");
+}
+
+button {
+  padding: var(--button-padding-y) var(--button-padding-x);
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: normal;
+  color: var(--button-text-primary);
+  background-color: var(--button-bg-primary);
+  border: 1px solid transparent;
+  border-radius: var(--rounded-2);
+  white-space: nowrap;
+  transition: opacity 150ms;
+  cursor: pointer;
+
+  &:hover {
+    opacity: 0.85;
+  }
+
+  &:active {
+    opacity: 0.75;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  html {
+    font-size: 14px;
+  }
+
+  h1 {
+    font-size: 1.75rem;
+  }
+
+  .grid-col-1,
+  .grid-col-2,
+  .grid-col-3,
+  .grid-col-4 {
+    grid-template-columns: repeat(1, 1fr);
+  }
+}
+
+@media screen and (max-width: 499px) {
+  :root {
+    --nav-height: 4rem;
+    --nav-width: calc(
+      100vw - env(safe-area-inset-left) - env(safe-area-inset-right)
+    );
+  }
+
+  .content-wrapper {
+    row-gap: 1.5rem;
+    padding-top: calc(1.5rem + var(--nav-height));
+    padding-bottom: 1.5rem;
+    padding-right: 2rem;
+    padding-left: 2rem;
+  }
+}

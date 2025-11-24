@@ -1,0 +1,163 @@
+.header {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+
+  .header-start {
+    display: flex;
+    column-gap: inherit;
+    row-gap: inherit;
+    flex: 1;
+  }
+
+  .header-end {
+    flex: 0;
+
+    button {
+      width: 100%;
+    }
+  }
+
+  .event-logo {
+    position: relative;
+    display: flex;
+    flex: none;
+    height: 6rem;
+    width: 6rem;
+    border-radius: var(--rounded-3);
+    overflow: hidden;
+
+    img {
+      height: 100%;
+      width: 100%;
+    }
+  }
+
+  .event-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+
+    .page-heading {
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      font-size: 1rem;
+      line-height: 1.5rem;
+      margin: 0;
+    }
+  }
+
+  @media screen and (max-width: 499px) {
+    flex-direction: column;
+  }
+}
+
+.accordion {
+  border-top: 1px solid var(--page-border);
+
+  .accordion-header {
+    display: flex;
+    align-items: center;
+    padding: 1.5rem 0;
+    cursor: pointer;
+
+    .left {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex: 1;
+
+      img {
+        height: 35px;
+        width: 35px;
+      }
+    }
+
+    .admin-section-heading {
+      margin-bottom: 0;
+    }
+  }
+
+  .accordion-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+
+    .step {
+      display: flex;
+      flex-direction: column;
+
+      .subsection-heading {
+        margin-bottom: 0.5rem;
+        span {
+          font-weight: 400;
+        }
+      }
+
+      > .row {
+        column-gap: 1.5rem;
+        row-gap: 1rem;
+      }
+
+      .card {
+        display: flex;
+        flex-direction: column;
+        min-height: 120px;
+        box-sizing: border-box;
+        background-color: var(--surface);
+        border: 1px solid var(--page-border);
+        border-radius: var(--rounded-2);
+        padding: 1.5rem 2rem;
+        cursor: pointer;
+
+        &:hover {
+          background-color: var(--surface-hover);
+          transition: background-color 150ms;
+        }
+
+        &:active {
+          background-color: var(--surface-active);
+        }
+
+        > .row {
+          column-gap: 2rem;
+          row-gap: 1rem;
+        }
+
+        .title {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 0.5rem;
+          font-size: 0.875em;
+          font-weight: 700;
+          color: var(--text-gray-1);
+        }
+
+        .icon {
+          flex: none;
+        }
+
+        h5,
+        p {
+          width: 100%;
+        }
+
+        .description {
+          font-size: 0.75rem;
+          color: var(--text-body);
+          margin-top: 0.25rem;
+        }
+      }
+
+      .card-add {
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        margin: 0;
+      }
+    }
+  }
+}

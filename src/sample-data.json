@@ -1,0 +1,18 @@
+{
+  "events": [
+    {
+      "id": 1,
+      "title": "RainFocus Summit",
+      "date": "December 15th",
+      "location": "Lehi, Utah",
+      "icon": "/assets/rainfocus-summit.png"
+    },
+    {
+      "id": 2,
+      "title": "RainFocus Recap",
+      "date": "December 21st",
+      "location": "Lehi, Utah",
+      "icon": "/assets/rainfocus-recap.png"
+    }
+  ]
+}
